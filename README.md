@@ -1,4 +1,5 @@
 # Order Insights Assignment (Week 3)
+![Dashboard](output/dashboard_screenshot.png)
 
 Cleaning, exploring and visualising an e-commerce orders dataset with pandas, Seaborn/Matplotlib and Streamlit.
 
