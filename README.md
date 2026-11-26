@@ -32,12 +32,13 @@ python -m streamlit run app.py
 
 ## Data quality issues found (Q3)
 
-1. **Inconsistent text:** region and category had extra spaces and mixed capitalisation (e.g. `south `, `home`), so the same value appeared as several different ones.
-2. **Missing and invalid values:** `quantity` (5), `delivery_days` (7) and `status` (3) had missing values. `order_date` contained `not_available` and `unit_price` contained `unknown`, so those columns were read as text.
-3. **Duplicates and invalid amounts:** 3 duplicate rows, and several orders had a negative `order_value`.
+While checking the raw data, I noticed three main problems:
+
+1. **Inconsistent text in region and category.** The same value was written in different ways, for example `south ` with an extra space and `home` in lowercase. This gave 8 unique values in each column instead of 4, which would split the groupby and crosstab results.
+2. **Missing and invalid values.** `quantity` had 5 missing values, `delivery_days` had 7 and `status` had 3. Some columns also held text instead of real values: `order_date` contained `not_available` (9 rows) and `unit_price` contained `unknown` (4 rows), so unit_price was read as text instead of numbers.
+3. **Duplicate rows and invalid order values.** There were 3 duplicate rows, and some orders had a negative `order_value`, which is not valid for a sale.
 
 ## Cleaning summary
-
 - Rows before cleaning: 223
 - Rows after cleaning: 195
 - Rows removed: 28
